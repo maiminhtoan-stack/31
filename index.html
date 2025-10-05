@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lovely – nơi chia sẻ yêu thương 💖" />
+  <title>Heart</title>
+
+  <!-- Icon + Font -->
+  <link rel="icon" href="https://github.com/Panbap/anh/blob/main/icon1.png?raw=true" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle, #111 0%, #000 100%);
+      font-family: "Mali", sans-serif;
+      color: #fff;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+    }
+
+    canvas {
+      display: block;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    #musicToggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      font-size: 22px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #ccc;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 999;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: background 0.3s ease;
+    }
+
+    #musicToggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      canvas {
+        max-width: 100vw;
+        max-height: 100vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Import map cho Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+        "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script>
+    // 🛠️ Load file scripts.js đúng cách khi lên GitHub
+    const script = document.createElement("script");
+    script.type = "module";
+    // Tự động xác định đường dẫn tương đối đúng dù repo ở đâu
+    const base = window.location.pathname.endsWith("/")
+      ? window.location.pathname
+      : window.location.pathname.substring(0, window.location.pathname.lastIndexOf("/") + 1);
+    script.src = base + "assets/scripts.js?v=" + Date.now();
+    document.head.appendChild(script);
+
+    // 🚫 Chặn chuột phải + F12
+    document.addEventListener("contextmenu", e => e.preventDefault());
+    document.addEventListener("keydown", e => {
+      if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key))) {
+        e.preventDefault();
+      }
+    });
+
+    // 🩷 Thông báo nếu thiếu scripts.js
+    script.onerror = () => {
+      const msg = document.createElement("div");
+      msg.style = `
+        color: pink;
+        font-size: 22px;
+        text-align: center;
+        position: absolute;
+        top: 40%;
+        width: 100%;
+      `;
+      msg.innerHTML = "🚨 Không tìm thấy <b>assets/scripts.js</b><br>Vui lòng kiểm tra lại thư mục hoặc đường dẫn!";
+      document.body.appendChild(msg);
+    };
+  </script>
+
+</body>
+</html>
